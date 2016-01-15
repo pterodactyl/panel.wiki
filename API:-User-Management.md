@@ -46,13 +46,13 @@ This route returns all  users currently existing on the system as a paginated re
 }
 ```
 
-## GET /users/:id/:fields?
+## GET /users/:id[:fields]
 Returns information about a single user.
 
 ### URL Parameters
 **`:id`** — The ID of the user to return information on.
 
-**`:fields`** _(optional)_ — A comma delimited list of database fields to return. e.g. `id,email`
+**`:fields`** _(optional)_ — A comma delimited list of database fields to return. e.g. `?fields=id,email`
 
 ### Responses
 **`HTTP 200`**
