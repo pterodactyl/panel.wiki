@@ -1,3 +1,3 @@
-# Core Documentation
+### Core Documentation
 
-# API Documentation
+### API Documentation
