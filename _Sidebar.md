@@ -1,9 +1,15 @@
 ### Core Documentation
+[[About]]
+
 [[Installing]]
 
 [[Upgrading]]
 
 ### API Documentation
-[[API: Authentication]]
+[[Authentication|API: Authentication]]
 
-[[API: User Management]]
+[[User Management|API: User Management]]
+
+[[Server Management|API: Server Management]]
+
+[[Node Management|API: Node Management]]
