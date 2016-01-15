@@ -1,1 +1,1 @@
-Welcome to the Panel wiki!
+![Pterodactyl Logo](http://static.s3.pterodactyl.io/skree/screechingfast_blue_normal.png)
