@@ -1,5 +1,5 @@
 # User Management
-This route requires authentication with the API in order to access it. See [[API: Authentication]] for how to do this.
+This route requires [[authentication|API: Authentication]] with the API in order to access it.
 
 ## GET /users:?page
 This route returns all  users currently existing on the system as a paginated result.
