@@ -15,7 +15,7 @@ Returns a listing of all allocations for a node including their availability or 
     {
       "ip": "172.28.128.1",
       "port": 25565,
-      "assigned_to": null
+      "assigned_to": 1
     },
     {
       "ip": "172.28.128.1",
