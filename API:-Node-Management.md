@@ -32,5 +32,31 @@ Returns a listing of all allocations for a node including their availability or 
 ```
 
 ## POST /nodes
+Creates a new node on the system.
+
+### Request Data
+```json
+{
+  "name" => "Wuzzle",
+  "location" => 1,
+  "public" => 1,
+  "fqdn" => "wuzzle.com",
+  "scheme" => "https",
+  "memory" => 10240,
+  "memory_overallocate" => 25,
+  "disk" => 204800,
+  "disk_overallocate" => -1,
+  "daemonBase" => "/srv/daemon-data",
+  "daemonListen" => 8080,
+  "daemonSFTP" => 2022,
+}
+```
+
+### Responses
+**`HTTP/201`** — returned when the node is created. Returns a `Location` header with a link to the new resource.
+
+**`HTTP/422`** — returned when there is an error with validating the data or the data sent wasn't able to be used (FQDN in use, etc.).
+
+**`HTTP/503`** — returned where there is an error that occurs while attempting to add the node that is unrelated to input data.
 
 ## DELETE /nodes/:id
