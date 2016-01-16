@@ -2,6 +2,24 @@
 
 ## GET /services
 
+### Response
+```json
+{
+  "services": [
+    {
+      "id": 1,
+      "name": "Minecraft",
+      "description": "MC Desc.",
+      "file": "minecraft",
+      "executable": "java",
+      "startup": "-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
+      "created_at": "2015-01-12 12:12:12",
+      "updated_at": "2015-01-12 12:12:12"
+    }
+  ]
+}
+```
+
 ## GET /services/:id
 Returns detailed information about a given service.
 
