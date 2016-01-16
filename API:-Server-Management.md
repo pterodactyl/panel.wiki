@@ -1,10 +1,10 @@
 # Server Management
 
-## GET /servers[:?page]
+## GET /servers[?page=<id>]
 This route returns all servers currently existing on the system as a paginated result.
 
 ### URL Parameters
-**`:page`** _(optional)_ — URL querystring indicating which page of pagination to show. e.g. `/servers?page=5`
+**`?page=<id>`** _(optional)_ — URL querystring indicating which page of pagination to show. e.g. `/servers?page=5`
 
 ### Responses
 **`HTTP/200`** — Returns paginated result.
@@ -52,13 +52,13 @@ This route returns all servers currently existing on the system as a paginated r
 ## POST /servers
 Creates a new server on the system as well as the associated remote node.
 
-## GET /servers/:id[:fields]
+## GET /servers/:id[?fields=<list>]
 Returns information about a given server.
 
 ### URL Parameters
 **`:id`** — The ID of the server to return information on.
 
-**`:fields`** _(optional)_ — A comma delimited list of database fields to return. e.g. `?fields=id,name`
+**`?fields=<list>`** _(optional)_ — A comma delimited list of database fields to return. e.g. `?fields=id,name`
 
 ### Responses
 **`HTTP 200`**
@@ -113,4 +113,4 @@ Suspends a server instance.
 ## POST /servers/:id/unsuspend
 Unsuspends a server instance.
 
-## DELETE /servers/:id[/:force]
+## DELETE /servers/:id/[:force]
