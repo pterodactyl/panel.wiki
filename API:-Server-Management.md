@@ -52,6 +52,35 @@ This route returns all servers currently existing on the system as a paginated r
 ## POST /servers
 Creates a new server on the system as well as the associated remote node.
 
+### Request Body
+```json
+{
+  "name": "Test Server",
+  "owner": "woo@wuzzlewoo.com",
+  "location": 1,
+  "node": 1,
+  "ip": "172.28.128.2",
+  "port": 25566,
+  "memory": 1024,
+  "swap": 100,
+  "disk": 10240,
+  "cpu": 100,
+  "io": 500,
+  "service": 1,
+  "option": 1,
+  "startup": "-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
+  "env_SERVER_JARFILE": "server.jar",
+  "env_VANILLA_VERSION": "latest"
+}
+```
+
+### Responses
+**`HTTP/201`** — returned when the server is created. Returns a `Location` header with a link to the new resource.
+
+**`HTTP/422`** — returned when there is an error with validating the data or there was an error communicating with the daemon to add the server. Look into the specific error for details on what occurred.
+
+**`HTTP/503`** — returned where there is an error that occurs while attempting to add the server that is unrelated to input data.
+
 ## GET /servers/:id[?fields=<list>]
 Returns information about a given server.
 
