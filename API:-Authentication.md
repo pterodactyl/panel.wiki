@@ -31,3 +31,10 @@ We would then take that generated token and send it with an `Authorization` head
 ```
 Authorization: Bearer 5rETe3i9PPQUWlT7.G/d0/1RQiKMnCPQjzvOBbcBhKsykucvCiNXKsvXA7Ec=
 ```
+
+# Errors
+**`HTTP/400`** — occurs when the HMAC hash is not valid for the request. This is often due to a mistake in the hashing method on the sender's end, however, you should use caution to confirm that it was not due to a potential Man-in-the-Middle attack.
+
+**`HTTP/401`** — occurs when the authentication header is missing or malformed.
+
+**`HTTP/403`** — occurs if the request IP is not approved for the API key used or the API key does not have permission for the requested resource.
