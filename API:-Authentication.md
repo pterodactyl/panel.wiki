@@ -1,14 +1,9 @@
 # Authentication
 Authentication with the API requires that an API Key and API Secret Key be generated in the panel, and proper permissions be assigned. Once you have done that, making requests to the API is simple.
 
-You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [url.body]>` which will produce a result similar to below.
+You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [url.body]>`.
 
-```
-Authorization: Bearer 5rETe3i9PPQUWlT7.G/d0/1RQiKMnCPQjzvOBbcBhKsykucvCiNXKsvXA7Ec=
-```
-
-Lets run through that one part at a time.
-
+### Parts
 `<api key>` — this is your public API key that is used to identify the request.
 
 `.` — this period is simply a delimitation in the `Bearer` and is required.
@@ -29,3 +24,10 @@ return $apiPublic . '.' . base64_encode($hmac);
 ```
 
 The code above will output `5rETe3i9PPQUWlT7.G/d0/1RQiKMnCPQjzvOBbcBhKsykucvCiNXKsvXA7Ec=`.
+
+### Sending Header
+We would then take that generated token and send it with an `Authorization` header on our request.
+
+```
+Authorization: Bearer 5rETe3i9PPQUWlT7.G/d0/1RQiKMnCPQjzvOBbcBhKsykucvCiNXKsvXA7Ec=
+```
