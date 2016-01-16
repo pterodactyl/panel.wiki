@@ -1,7 +1,7 @@
 # Server Management
 
 ## GET /servers[:?page]
-This route returns all  users currently existing on the system as a paginated result.
+This route returns all servers currently existing on the system as a paginated result.
 
 ### URL Parameters
 **`:page`** _(optional)_ — URL querystring indicating which page of pagination to show. e.g. `/servers?page=5`
@@ -50,8 +50,62 @@ This route returns all  users currently existing on the system as a paginated re
 ```
 
 ## POST /servers
+Creates a new server on the system as well as the associated remote node.
 
 ## GET /servers/:id[:fields]
+Returns information about a given server.
+
+### URL Parameters
+**`:id`** — The ID of the server to return information on.
+
+**`:fields`** _(optional)_ — A comma delimited list of database fields to return. e.g. `?fields=id,name`
+
+### Responses
+**`HTTP 200`**
+```json
+{
+  "server": {
+    "id": 2,
+    "uuid": "94545fd1-ae41-43c5-8842-3f5e30465691",
+    "uuidShort": "94545fd1",
+    "node": 1,
+    "name": "Test Server",
+    "active": 1,
+    "owner": 1,
+    "memory": 512,
+    "swap": 0,
+    "disk": 1024,
+    "io": 500,
+    "cpu": 0,
+    "oom_disabled": 0,
+    "ip": "172.28.128.3",
+    "port": 25565,
+    "service": 1,
+    "option": 1,
+    "startup": "-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
+    "username": "ptdl-testse_z0ute",
+    "installed": 1,
+    "created_at": "2016-01-12 03:53:22",
+    "updated_at": "2016-01-12 03:53:32"
+  }
+}
+```
+
+**`HTTP/400`** — returned when the comma delimitated list of fields contains a field (or more) that do not exist.
+```json
+{
+  "message": "There was an issue with the fields passed in the request.",
+  "status_code": 400
+}
+```
+
+**`HTTP/404`** — returned when no server by the requested ID exists on the system.
+```json
+{
+  "message": "No server by that ID was found.",
+  "status_code": 404
+}
+```
 
 ## POST /servers/:id/suspend
 Suspends a server instance.
