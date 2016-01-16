@@ -11,3 +11,5 @@ Suspends a server instance.
 
 ## POST /servers/:id/unsuspend
 Unsuspends a server instance.
+
+## DELETE /servers/:id[/:force]
