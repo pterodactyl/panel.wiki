@@ -31,6 +31,8 @@ Returns a listing of all allocations for a node including their availability or 
 }
 ```
 
+**`HTTP/404`** — returned when the requested ID could not be found on the system.
+
 ## POST /nodes
 Creates a new node on the system.
 
