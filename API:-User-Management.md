@@ -1,11 +1,11 @@
 # User Management
 This route requires [[authentication|API: Authentication]] with the API in order to access it.
 
-## GET /users:?page
+## GET /users[?page=<id>]
 This route returns all  users currently existing on the system as a paginated result.
 
 ### URL Parameters
-**`:page`** _(optional)_ — URL querystring indicating which page of pagination to show. e.g. `/users?page=5`
+**`?page=<id>`** _(optional)_ — URL querystring indicating which page of pagination to show. e.g. `/users?page=5`
 
 ### Responses
 **`HTTP/200`** — Returns paginated result.
@@ -46,13 +46,13 @@ This route returns all  users currently existing on the system as a paginated re
 }
 ```
 
-## GET /users/:id[:fields]
+## GET /users/:id[?fields=<list>]
 Returns information about a single user.
 
 ### URL Parameters
 **`:id`** — The ID of the user to return information on.
 
-**`:fields`** _(optional)_ — A comma delimited list of database fields to return. e.g. `?fields=id,email`
+**`?fields=<list>`** _(optional)_ — A comma delimited list of database fields to return. e.g. `?fields=id,email`
 
 ### Responses
 **`HTTP 200`**
