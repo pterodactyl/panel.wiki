@@ -75,6 +75,8 @@ Creates a new server on the system as well as the associated remote node.
 ```
 
 ### Responses
+_Pterodactyl Panel is configured to attempt to connect for up to 5 seconds, and await a timeout for up to 10 seconds. If the daemon is not running, or is running slowly, this query could take up to 10 or more seconds to complete. You should not assume a timeout if it does not finish immediately._
+
 **`HTTP/201`** — returned when the server is created. Returns a `Location` header with a link to the new resource.
 
 **`HTTP/422`** — returned when there is an error with validating the data or there was an error communicating with the daemon to add the server. Look into the specific error for details on what occurred.
