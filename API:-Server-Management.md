@@ -2,6 +2,8 @@
 
 ## GET /servers
 
+## POST /servers
+
 ## GET /servers/:id[:fields]
 
 ## POST /servers/:id/suspend
