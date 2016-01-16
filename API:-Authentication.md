@@ -1,38 +1,31 @@
 # Authentication
-In order to use the panel's API you must first request a temporary authentication token used to identify you in further requests. This token is a [`JSON Web Token`](https://jwt.io) (JWT) and expires after `1 Hour`.
+Authentication with the API requires that an API Key and API Secret Key be generated in the panel, and proper permissions be assigned. Once you have done that, making requests to the API is simple.
 
-When making requests to authenticated routes you must pass the token by using the `Authorization` header with a `Bearer` trait (e.g. `Authorization: Bearer <token>`).
+You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [url.body]>` which will produce a result similar to below.
 
-## POST /auth/login
-
-### Parameters
-```json
-{
-    "email": "widget@widgets.com",
-    "password": "widgetWonder1"
-}
+```
+Authorization: Bearer 5rETe3i9PPQUWlT7.G/d0/1RQiKMnCPQjzvOBbcBhKsykucvCiNXKsvXA7Ec=
 ```
 
-### Responses
-**`HTTP/200`** — Returns the JSON Web Token to be used in future requests.
-```json
-{
-    "token": "ay10eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImlzcyI6Imh0dHA6XC9cL3B0ZXJvZGFjdHlsLmFwcFwvYXBpXC9hdXRoXC9sb2dpbiIsImlhdCI6MTQ1MjgyNzI1OCwiZXhwIjoxNDUyODMwODU4LCJuYmYiOjE0NTI4MjcyNTgsImp0aSI6IjhjZWE0ZjczMGY0ZWNiMTJjNjIyMzNlMzJkODljOWZhIn0.YDIFtQJNvSNygal6KR1EoQkTqWthyDaFaxvnKNgA-qM"
-}
+Lets run through that one part at a time.
+
+`<api key>` — this is your public API key that is used to identify the request.
+
+`.` — this period is simply a delimitation in the `Bearer` and is required.
+
+`<hmac-sha256 [url.body]>` — this is a `HMAC-SHA-256` hash of the full request URL (including parameters, _not url encoded_) concatenated with the raw request body by using a single period (`.`). This HMAC hash is then base64 encoded.
+
+### Example HMAC (PHP)
+```php
+$apiPublic = '5rETe3i9PPQUWlT7';
+$apiSecret = 'FlahSJvWRo33B3LI.GF1yrd9Vqgreayd';
+
+$url = 'https://pterodactyl.local/api/users';
+$body = '';
+
+$hmac = hash_hmac('sha256', $url . '.' . $body, $apiSecret, true);
+
+return $apiPublic . '.' . base64_encode($hmac);
 ```
 
-**`HTTP/401`** — Unauthorized response; occurs when not enough data is passed, no account with those credentials exists on the system, or the account exists but is not a `root_admin` in the database.
-```json
-{
-    "message": "401 Unauthorized",
-    "status_code": 401
-}
-```
-
-## POST /auth/validate
-_You must send the JWT in the `Authorization` header to access this route properly._
-
-### Responses
-**`HTTP/204`** — Response when you are currently authenticated with the API using the JWT.
-
-**`HTTP/401`** — Response when the token is invalid or has expired.
+The code above will output `5rETe3i9PPQUWlT7.G/d0/1RQiKMnCPQjzvOBbcBhKsykucvCiNXKsvXA7Ec=`.
