@@ -48,7 +48,7 @@ Creates a new node on the system.
   "disk_overallocate": -1,
   "daemonBase": "/srv/daemon-data",
   "daemonListen": 8080,
-  "daemonSFTP": 2022,
+  "daemonSFTP": 2022
 }
 ```
 
