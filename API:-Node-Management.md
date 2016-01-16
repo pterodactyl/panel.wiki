@@ -60,3 +60,13 @@ Creates a new node on the system.
 **`HTTP/503`** — returned where there is an error that occurs while attempting to add the node that is unrelated to input data.
 
 ## DELETE /nodes/:id
+Deletes a node from the system. Only possible to do if there are no active servers assigned to the node.
+
+### Responses
+**`HTTP/204`** — returned when the node is successfully deleted.
+
+**`HTTP/404`** — returned when the requested ID could not be found on the system.
+
+**`HTTP/422`** — returned when there was a processing error that can be fixed by the user (usually because an active server is assigned to it).
+
+**`HTTP/503`** — returned where there is an error that occurs while attempting to delete the node that is not caused by a user action.
