@@ -13,3 +13,5 @@
 [[Server Management|API: Server Management]]
 
 [[Node Management|API: Node Management]]
+
+[[Location Management|API: Location Management]]
