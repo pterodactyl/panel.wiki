@@ -27,6 +27,7 @@ Returns a listing of all allocations for a node including their availability or 
       "port": 25565,
       "assigned_to": null
     }
+  ]
 }
 ```
 
