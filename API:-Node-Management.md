@@ -37,18 +37,18 @@ Creates a new node on the system.
 ### Request Data
 ```json
 {
-  "name" => "Wuzzle",
-  "location" => 1,
-  "public" => 1,
-  "fqdn" => "wuzzle.com",
-  "scheme" => "https",
-  "memory" => 10240,
-  "memory_overallocate" => 25,
-  "disk" => 204800,
-  "disk_overallocate" => -1,
-  "daemonBase" => "/srv/daemon-data",
-  "daemonListen" => 8080,
-  "daemonSFTP" => 2022,
+  "name": "Wuzzle",
+  "location": 1,
+  "public": 1,
+  "fqdn": "wuzzle.com",
+  "scheme": "https",
+  "memory": 10240,
+  "memory_overallocate": 25,
+  "disk": 204800,
+  "disk_overallocate": -1,
+  "daemonBase": "/srv/daemon-data",
+  "daemonListen": 8080,
+  "daemonSFTP": 2022,
 }
 ```
 
