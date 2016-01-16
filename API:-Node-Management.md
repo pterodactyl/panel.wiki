@@ -26,8 +26,7 @@ Returns a listing of all allocations for a node including their availability or 
       "ip": "172.28.128.2",
       "port": 25565,
       "assigned_to": null
-    },
-    . . .
+    }
 }
 ```
 
