@@ -1,0 +1,139 @@
+# Installing Pterodactyl Panel
+This panel is still under development and *should not* be used on a live environment. This documentation is still fairly rough so if you are not comfortable working around the command line on Linux environments we suggest steering away for the time being.
+
+## Dependencies
+* PHP `5.5.9+` (we highly recommend PHP `7`); the extensions below should also be installed, and are most likely auto-installed when you install PHP.
+  * PHP CLI Extension
+  * OpenSSL PHP Extension
+  * PDO PHP Extension
+  * Mbstring PHP Extension
+  * Tokenizer PHP Extension
+* MySQL `5.7+` (MariaDB of equivalent version is fine)
+* `nginx` or `apache`
+* `curl`
+* `tar` or `zip`
+
+## Installing
+In the location of your choosing (usually `/var/www/<domain>/html`) download the file bundle from the Github releases.
+
+```
+~$ curl -O https://github.com pterodactyl.tar.gz
+~$ tar -xzvf pterodactyl.tar.gz
+```
+
+You will then need to run a few commands to install the necessary dependencies for the panel.
+
+```
+~$ composer setup
+```
+
+This will install required dependencies for the panel, as well as configure the application key and setup your `.env` file. You might get asked for a Github OAuth Token. In the event that happens you will need to login to your account on here and generate one. The error message walks you through what you need to do. *Please note that future versions of the panel will come pre-packaged with these files and not require this step.*
+
+Now, you need to go into your `.env` file (**not `.env.example`**) and edit some configuration settings.
+  1. Lets update our database settings to match a database we have. You'll need to edit the block beginning with `DB_HOST`. `DB_DATABASE` should be an empty database that exists, and the user you assign to it should have enough permissions to manage it.
+  2. You should update `MAIL_DRIVER` and associated settings so that we can send mail from this instance. If you do not want to send emails (*not suggested*) then just leave them as their default values. The SMTP settings are self-explanatory.
+    * If you want to use Mailgun to send emails, change `MAIL_DRIVER` to be `mailgun` and then add `MAILGUN_DOMAIN` and `MAILGUN_KEY` to the `.env` file. To use Mandrill change `MAIL_DRIVER` to be `mandrill` and then add `MANDRILL_SECRET` to the `.env` file. For those of you using Postmark it is supported, but you will have to use their SMTP settings to send email.
+
+## Setting Up MySQL
+Great! Now we have updated our configuration files and are ready to get those tables made. First, run the command below — in the panel directory — to make all of the necessary tables.
+
+```
+~$ php artisan migrate
+```
+
+Awesome, now our tables are all made. We need to add some data manually while this panel is in beta though. Using the method of your choice, run the commands below:
+
+```sql
+INSERT INTO `services` (`id`, `name`, `description`, `file`, `executable`, `startup`, `created_at`, `updated_at`)
+VALUES
+	(1, 'Minecraft', 'Minecraft.', 'minecraft', 'java', '-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
+```
+
+```sql
+INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`)
+VALUES
+	(1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
+	(2, 1, 'Version', 'The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.', 'VANILLA_VERSION', 'latest', 1, 1, 1, '/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/', '2016-01-04 03:48:53', '2016-01-04 03:48:53');
+```
+
+## Create an Account
+We now need to add an account for ourselves on the panel. To do this, simply run the command below and follow the prompts.
+
+```
+~$ php artisan pterodactyl:user
+```
+
+## Configure Webserver
+### Nginx
+Place the file below — replacing `<domain>` with your domain — in `/etc/nginx/sites-avaliable` as `pterodactyl.conf`.
+
+```
+server {
+    listen 80;
+    server_name <domain>;
+    root "/var/www/<domain>/html/public";
+    index index.html index.htm index.php;
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    access_log off;
+    error_log  /var/log/nginx/pterodactyl.app-error.log error;
+
+    sendfile off;
+
+    client_max_body_size 100m;
+
+    location ~ \.php$ {
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_intercept_errors off;
+        fastcgi_buffer_size 16k;
+        fastcgi_buffers 4 16k;
+        fastcgi_connect_timeout 300;
+        fastcgi_send_timeout 300;
+        fastcgi_read_timeout 300;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}
+```
+
+Now, we just need to symlink the file to `sites-enabled` and restart nginx by running the command below.
+
+```
+~$ sudo ln -s /etc/nginx/sites-avaliable/pterodactyl.conf /etc/nginx/sites-enabled/pterodactyl.conf
+~$ service nginx restart
+```
+
+### Apache
+Place the file below — replacing `<domain>` with your domain — in `/etc/apache2/sites-avaliable` as `pterodactyl.conf`.
+
+```
+<VirtualHost *:80>
+  ServerName <domain>
+  DocumentRoot "/var/www/<domain>/html/public"
+  <Directory "/var/www/<domain>/html/public">
+    AllowOverride all
+  </Directory>
+</VirtualHost>
+```
+
+Now, we just need to symlink the file to `sites-enabled` and restart apache by running the command below.
+```
+~$ sudo ln -s /etc/apache2/sites-avaliable/pterodactyl.conf /etc/apache2/sites-enabled/pterodactyl.conf
+~$ service apache2 restart
+```
+
+## All Done!
+Congratulations! If everything worked properly you should now be able to go to `<domain>` in your browser and see the panel and login with the account you made above.
