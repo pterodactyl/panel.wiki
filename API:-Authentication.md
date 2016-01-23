@@ -1,24 +1,25 @@
 # Authentication
 Authentication with the API requires that an API Key and API Secret Key be generated in the panel, and proper permissions be assigned. Once you have done that, making requests to the API is simple.
 
-You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [url.body]>`.
+You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [method.url.body]>`.
 
 ### Parts
 `<api key>` — this is your public API key that is used to identify the request.
 
 `.` — this period is simply a delimitation in the `Bearer` and is required.
 
-`<hmac-sha256 [url.body]>` — this is a `HMAC-SHA-256` hash of the full request URL (including parameters, _not url encoded_) concatenated with the raw request body by using a single period (`.`). This HMAC hash is then base64 encoded.
+`<hmac-sha256 [method.url.body]>` — this is a `HMAC-SHA-256` hash of the request method, full request URL (including parameters, _not url encoded_), and the raw request body connected together with no spaces between them.
 
 ### Example HMAC (PHP)
 ```php
 $apiPublic = '5rETe3i9PPQUWlT7';
 $apiSecret = 'FlahSJvWRo33B3LI.GF1yrd9Vqgreayd';
 
+$method = 'GET';
 $url = 'https://pterodactyl.local/api/users';
 $body = '';
 
-$hmac = hash_hmac('sha256', $url . '.' . $body, $apiSecret, true);
+$hmac = hash_hmac('sha256', $method . $url . $body, $apiSecret, true);
 
 return $apiPublic . '.' . base64_encode($hmac);
 ```
