@@ -19,6 +19,7 @@ In the location of your choosing (usually `/var/www/<domain>/html`) download the
 ```
 ~$ curl -O https://github.com/Pterodactyl/Panel/archive/v0.1.0-beta.tar.gz pterodactyl.tar.gz
 ~$ tar -xzvf pterodactyl.tar.gz
+~$ find storage/* -type d -exec chmod 775 {} \;
 ```
 
 You will then need to run a few commands to install the necessary dependencies for the panel.
