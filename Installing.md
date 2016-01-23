@@ -52,6 +52,12 @@ VALUES
 ```
 
 ```sql
+INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `created_at`, `updated_at`)
+VALUES
+	(1, 1, 'Vanilla', 'Vanilla', 'vanilla', 'quay.io/pterodactyl/minecraft:latest', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
+```
+
+```sql
 INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`)
 VALUES
 	(1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
