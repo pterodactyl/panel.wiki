@@ -12,6 +12,7 @@ This panel is still under development and *should not* be used on a live environ
 * `nginx` or `apache`
 * `curl`
 * `tar` or `zip`
+* `git`
 
 ## Installing
 In the location of your choosing (usually `/var/www/<domain>/html`) download the file bundle from the Github releases.
