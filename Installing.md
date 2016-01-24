@@ -122,7 +122,7 @@ server {
 Now, we just need to symlink the file to `sites-enabled` and restart nginx by running the command below.
 
 ```
-~$ sudo ln -s /etc/nginx/sites-avaliable/pterodactyl.conf /etc/nginx/sites-enabled/pterodactyl.conf
+~$ sudo ln -s /etc/nginx/sites-available/pterodactyl.conf /etc/nginx/sites-enabled/pterodactyl.conf
 ~$ service nginx restart
 ```
 
@@ -141,7 +141,7 @@ Place the file below — replacing `<domain>` with your domain — in `/etc/apac
 
 Now, we just need to symlink the file to `sites-enabled` and restart apache by running the command below.
 ```
-~$ sudo ln -s /etc/apache2/sites-avaliable/pterodactyl.conf /etc/apache2/sites-enabled/pterodactyl.conf
+~$ sudo ln -s /etc/apache2/sites-available/pterodactyl.conf /etc/apache2/sites-enabled/pterodactyl.conf
 ~$ service apache2 restart
 ```
 
