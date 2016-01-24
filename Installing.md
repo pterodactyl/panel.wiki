@@ -26,6 +26,7 @@ In the location of your choosing (usually `/var/www/<domain>/html`) download the
 You will then need to run a few commands to install the necessary dependencies for the panel.
 
 ```
+~$ curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
 ~$ composer setup
 ```
 
