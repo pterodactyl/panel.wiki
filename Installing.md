@@ -18,8 +18,8 @@ This panel is still under development and *should not* be used on a live environ
 In the location of your choosing (usually `/var/www/<domain>/html`) download the file bundle from the Github releases.
 
 ```
-~$ curl -O pterodactyl.tar.gz https://github.com/Pterodactyl/Panel/archive/v0.1.0-beta.tar.gz
-~$ tar -xzvf pterodactyl.tar.gz
+~$ curl -L https://github.com/Pterodactyl/Panel/archive/v0.1.0-beta.tar.gz > v0.1.0-beta.tar.gz
+~$ tar -xzvf v0.1.0-beta.tar.gz
 ~$ chmod bootstrap/cache 755
 ~$ chmod -R storage/* 755
 ```
