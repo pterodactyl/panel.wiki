@@ -9,7 +9,7 @@ This panel is still under development and *should not* be used on a live environ
   * PDO PHP Extension
   * Mbstring PHP Extension
   * Tokenizer PHP Extension
-* MySQL `5.7+` (MariaDB of equivalent version is fine)
+* MySQL `5.6+` (MariaDB of equivalent version is fine)
 * `nginx` or `apache`
 * `curl`
 * `tar` or `zip`
