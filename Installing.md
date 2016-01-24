@@ -145,5 +145,8 @@ Now, we just need to symlink the file to `sites-enabled` and restart apache by r
 ~$ service apache2 restart
 ```
 
+## Queue Listener
+We make use of Queues to make the application faster and handle sending emails and other actions in the background. You will need to setup the queue worker for these actions to be processed. For now, see [the Laravel documentation](https://laravel.com/docs/5.2/queues#running-the-queue-listener) while we work on our own documentation for it.
+
 ## All Done!
 Congratulations! If everything worked properly you should now be able to go to `<domain>` in your browser and see the panel and login with the account you made above.
