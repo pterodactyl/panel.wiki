@@ -5,6 +5,7 @@ This panel is still under development and *should not* be used on a live environ
 * PHP `5.5.9+` (we highly recommend PHP `7`); the extensions below should also be installed, and are most likely auto-installed when you install PHP.
   * PHP CLI Extension
   * OpenSSL PHP Extension
+  * PHP GD Extension (`php7.0-gd`)
   * PDO PHP Extension
   * Mbstring PHP Extension
   * Tokenizer PHP Extension
