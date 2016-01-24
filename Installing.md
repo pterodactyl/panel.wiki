@@ -68,7 +68,7 @@ We now need to add an account for ourselves on the panel. To do this, simply run
 
 ## Configure Webserver
 ### Nginx
-Place the file below — replacing `<domain>` with your domain — in `/etc/nginx/sites-avaliable` as `pterodactyl.conf`.
+Place the file below — replacing `<domain>` with your domain — in `/etc/nginx/sites-available` as `pterodactyl.conf`.
 
 ```
 server {
@@ -120,7 +120,7 @@ Now, we just need to symlink the file to `sites-enabled` and restart nginx by ru
 ```
 
 ### Apache
-Place the file below — replacing `<domain>` with your domain — in `/etc/apache2/sites-avaliable` as `pterodactyl.conf`.
+Place the file below — replacing `<domain>` with your domain — in `/etc/apache2/sites-available` as `pterodactyl.conf`.
 
 ```
 <VirtualHost *:80>
