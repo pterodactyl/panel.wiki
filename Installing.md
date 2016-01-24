@@ -48,22 +48,15 @@ Great! Now we have updated our configuration files and are ready to get those ta
 Awesome, now our tables are all made. We need to add some data manually while this panel is in beta though. Using the method of your choice, run the commands below:
 
 ```sql
-INSERT INTO `services` (`id`, `name`, `description`, `file`, `executable`, `startup`, `created_at`, `updated_at`)
-VALUES
-	(1, 'Minecraft', 'Minecraft.', 'minecraft', 'java', '-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
+INSERT INTO `services` (`id`, `name`, `description`, `file`, `executable`, `startup`, `created_at`, `updated_at`) VALUES (1, 'Minecraft', 'Minecraft.', 'minecraft', 'java', '-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
 ```
 
 ```sql
-INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `created_at`, `updated_at`)
-VALUES
-	(1, 1, 'Vanilla', 'Vanilla', 'vanilla', 'quay.io/pterodactyl/minecraft:latest', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
+INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `created_at`, `updated_at`) VALUES (1, 1, 'Vanilla', 'Vanilla', 'vanilla', 'quay.io/pterodactyl/minecraft:latest', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
 ```
 
 ```sql
-INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`)
-VALUES
-	(1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
-	(2, 1, 'Version', 'The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.', 'VANILLA_VERSION', 'latest', 1, 1, 1, '/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/', '2016-01-04 03:48:53', '2016-01-04 03:48:53');
+INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`) VALUES (1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'), (2, 1, 'Version', 'The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.', 'VANILLA_VERSION', 'latest', 1, 1, 1, '/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/', '2016-01-04 03:48:53', '2016-01-04 03:48:53');
 ```
 
 ## Create an Account
