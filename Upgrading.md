@@ -10,4 +10,6 @@ Upgrading from 0.1.2 to 0.2.0 is an easy process.
 
 3. Run the migration tool to update the database: `php artisan migrate`
 
+4. Update your daemon(s).
+
 All done!
