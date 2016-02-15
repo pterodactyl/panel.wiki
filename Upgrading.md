@@ -6,7 +6,7 @@ Upgrading from 0.1.2 to 0.2.0 is an easy process.
  * Ensure correct folder permissions: `chmod -R 755 storage/* bootstrap/cache`
  * Ensure correct file owner: `chown -R www-data:www-data *` (if it says that user doesn't exist it might be `apache`, `nginx`, or `nobody`)
 
-2. Update the files using composer: `composer update --noscripts; php artisan clear-compiled; php artisan optimize`
+2. Update the files using composer: `composer update --no-scripts; php artisan clear-compiled; php artisan optimize`
 
 3. Run the migration tool to update the database: `php artisan migrate`
 
