@@ -19,9 +19,10 @@ This panel is still under development and *should not* be used on a live environ
 In the location of your choosing (usually `/var/www/<domain>/html`) download the file bundle from the Github releases.
 
 ```
-~$ curl -L https://github.com/Pterodactyl/Panel/archive/v0.2.0-beta.tar.gz > v0.2.0-beta.tar.gz
-~$ tar --strip-components=1 -xzvf v0.2.0-beta.tar.gz
+~$ curl -L https://github.com/Pterodactyl/Panel/archive/v0.3.0-beta.tar.gz > v0.3.0-beta.tar.gz
+~$ tar --strip-components=1 -xzvf v0.3.0-beta.tar.gz
 ~$ chmod -R 755 storage/* bootstrap/cache
+~$ chown -R www-data:www-data *
 ```
 
 You will then need to run a few commands to install the necessary dependencies for the panel.
@@ -34,8 +35,7 @@ You will then need to run a few commands to install the necessary dependencies f
 This will install required dependencies for the panel, as well as configure the application key and setup your `.env` file. You might get asked for a Github OAuth Token. In the event that happens you will need to login to your account on here and generate one. The error message walks you through what you need to do. *Please note that future versions of the panel will come pre-packaged with these files and not require this step.*
 
 Now, you need to go into your `.env` file (**not `.env.example`**) and edit some configuration settings.
-  1. Lets update our database settings to match a database we have. You'll need to edit the block beginning with `DB_HOST`. `DB_DATABASE` should be an empty database that exists, and the user you assign to it should have enough permissions to manage it.
-  2. You should update `MAIL_DRIVER` and associated settings so that we can send mail from this instance. If you do not want to send emails (*not suggested*) then just leave them as their default values. The SMTP settings are self-explanatory.
+  1. You should update `MAIL_DRIVER` and associated settings so that we can send mail from this instance. If you want to use PHP's default mail engine change the `MAIL_DRIVER` to be `mail`. The SMTP settings are self-explanatory.
     * If you want to use Mailgun to send emails, change `MAIL_DRIVER` to be `mailgun` and then add `MAILGUN_DOMAIN` and `MAILGUN_KEY` to the `.env` file. To use Mandrill change `MAIL_DRIVER` to be `mandrill` and then add `MANDRILL_SECRET` to the `.env` file. For those of you using Postmark it is supported, but you will have to use their SMTP settings to send email.
 
 ## Setting Up MySQL
@@ -48,15 +48,32 @@ Great! Now we have updated our configuration files and are ready to get those ta
 Awesome, now our tables are all made. We need to add some data manually while this panel is in beta though. Using the method of your choice, run the commands below:
 
 ```sql
-INSERT INTO `services` (`id`, `name`, `description`, `file`, `executable`, `startup`, `created_at`, `updated_at`) VALUES (1, 'Minecraft', 'Minecraft.', 'minecraft', 'java', '-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
+INSERT INTO `services` (`id`, `name`, `description`, `file`, `executable`, `startup`, `created_at`, `updated_at`)
+VALUES
+    (1, 'Minecraft', 'Minecraft.', 'minecraft', 'java', '-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
+    (2, 'Source Engine', 'Source Dedicated Server', 'srcds', './srcds_run   ', '-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} -strictportbind -norestart', '2016-02-12 22:57:40', '2016-02-12 22:57:40');
 ```
 
 ```sql
-INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `created_at`, `updated_at`) VALUES (1, 1, 'Vanilla', 'Vanilla', 'vanilla', 'quay.io/pterodactyl/minecraft:latest', '2015-01-12 12:12:12', '2015-01-12 12:12:12');
+INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `created_at`, `updated_at`)
+VALUES
+    (1, 1, 'Vanilla', 'Vanilla', 'vanilla', 'quay.io/pterodactyl/minecraft:latest', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
+    (2, 2, 'Insurgency', 'Insurgency Dedicated Server', 'srcds', 'quay.io/pterodactyl/srcds', NULL, '-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} -strictportbind -norestart', '2016-02-12 22:58:38', '2016-02-12 22:58:38'),
+    (3, 2, 'Team Fortress 2', 'TF2', 'srcds', 'quay.io/pterodactyl/srcds', NULL, '-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} -strictportbind -norestart', '2016-02-12 22:58:38', '2016-02-12 22:58:38'),
+    (4, 2, 'Custom Game', 'Allows running a custom SRCDS game.', 'srcds', 'quay.io/pterodactyl/srcds', NULL, NULL, '2016-02-12 22:58:38', '2016-02-12 22:58:38');
 ```
 
 ```sql
-INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`) VALUES (1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'), (2, 1, 'Version', 'The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.', 'VANILLA_VERSION', 'latest', 1, 1, 1, '/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/', '2016-01-04 03:48:53', '2016-01-04 03:48:53');
+INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`)
+VALUES
+    (1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'), (2, 1, 'Version', 'The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.', 'VANILLA_VERSION', 'latest', 1, 1, 1, '/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/', '2016-01-04 03:48:53', '2016-01-04 03:48:53'),    (3, 2, 'Game ID', '', 'SRCDS_APPID', '237410', 1, 0, 1, '/^(237410)$/', '2016-02-12 22:59:31', '2016-02-12 22:59:31'),
+    (4, 2, 'Game Name', '', 'SRCDS_GAME', 'insurgency', 1, 0, 1, '/^(insurgency)$/', '2016-02-12 23:01:29', '2016-02-12 23:01:29'),
+    (5, 3, 'Game ID', '', 'SRCDS_APPID', '232250', 1, 0, 1, '/^(232250)$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
+    (6, 3, 'Game Name', '', 'SRCDS_GAME', 'tf', 1, 0, 1, '/^(tf)$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
+    (7, 4, 'Game ID', '', 'SRCDS_APPID', '', 1, 0, 1, '/^(\\d){1,6}$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
+    (8, 4, 'Game Name', '', 'SRCDS_GAME', '', 1, 0, 1, '/^(.*)$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
+    (9, 3, 'Default Map', '', 'SRCDS_MAP', 'cp_dustbowl', 1, 1, 1, '/^(\\w{1,20})$/', '2016-02-13 21:21:33', '2016-02-13 21:21:33'),
+    (10, 2, 'Default Map', '', 'SRCDS_MAP', 'sinjar', 1, 1, 1, '/^(\\w{1,20})$/', '2016-02-13 21:21:33', '2016-02-13 21:21:33');
 ```
 
 ## Create an Account
