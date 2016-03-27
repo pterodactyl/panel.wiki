@@ -50,30 +50,32 @@ Awesome, now our tables are all made. We need to add some data manually while th
 ```sql
 INSERT INTO `services` (`id`, `name`, `description`, `file`, `executable`, `startup`, `created_at`, `updated_at`)
 VALUES
-    (1, 'Minecraft', 'Minecraft.', 'minecraft', 'java', '-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
-    (2, 'Source Engine', 'Source Dedicated Server', 'srcds', './srcds_run   ', '-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} -strictportbind -norestart', '2016-02-12 22:57:40', '2016-02-12 22:57:40');
+	(1,'Minecraft','MC Desc.','minecraft','java','-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}','2015-01-12 12:12:12','2015-01-12 12:12:12'),
+	(2,'Source Engine','The Source Dedicated Server or SRCDS is a tool that runs the server component of a Source game without the client component. In other words, it simulates the game without drawing it. SRCDS is chiefly used by server providers who want to serve up as many games from the same computer as they can.','srcds','./srcds_run','-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} -strictportbind -norestart','2016-02-12 22:57:40','2016-02-15 13:45:07');
 ```
 
 ```sql
-INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `created_at`, `updated_at`)
+INSERT INTO `service_options` (`id`, `parent_service`, `name`, `description`, `tag`, `docker_image`, `executable`, `startup`, `created_at`, `updated_at`)
 VALUES
-    (1, 1, 'Vanilla', 'Vanilla', 'vanilla', 'quay.io/pterodactyl/minecraft:latest', '2015-01-12 12:12:12', '2015-01-12 12:12:12'),
-    (2, 2, 'Insurgency', 'Insurgency Dedicated Server', 'srcds', 'quay.io/pterodactyl/srcds', NULL, '-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} -strictportbind -norestart', '2016-02-12 22:58:38', '2016-02-12 22:58:38'),
-    (3, 2, 'Team Fortress 2', 'TF2', 'srcds', 'quay.io/pterodactyl/srcds', NULL, '-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} -strictportbind -norestart', '2016-02-12 22:58:38', '2016-02-12 22:58:38'),
-    (4, 2, 'Custom Game', 'Allows running a custom SRCDS game.', 'srcds', 'quay.io/pterodactyl/srcds', NULL, NULL, '2016-02-12 22:58:38', '2016-02-12 22:58:38');
+	(1,1,'Vanilla','Vanilla','vanilla','quay.io/pterodactyl/minecraft:latest',NULL,NULL,'2015-01-12 12:12:12','2015-01-12 12:12:12'),
+	(2,2,'Insurgency','Insurgency Dedicated Server','srcds','quay.io/pterodactyl/srcds',NULL,'-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} -strictportbind -norestart','2016-02-12 22:58:38','2016-02-20 15:57:16'),
+	(3,2,'Team Fortress 2','Team Fortress 2 is a team-based first-person shooter multiplayer video game developed and published by Valve Corporation. It is the sequel to the 1996 mod Team Fortress for Quake and its 1999 remake.','srcds','quay.io/pterodactyl/srcds',NULL,'-game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} -strictportbind -norestart','2016-02-12 22:58:38','2016-02-20 15:57:11'),
+	(4,2,'Custom Game','Allows running a custom SRCDS game.','srcds','quay.io/pterodactyl/srcds',NULL,NULL,'2016-02-12 22:58:38','2016-02-12 22:58:38');
 ```
 
 ```sql
 INSERT INTO `service_variables` (`id`, `option_id`, `name`, `description`, `env_variable`, `default_value`, `user_viewable`, `user_editable`, `required`, `regex`, `created_at`, `updated_at`)
 VALUES
-    (1, 1, 'Server Jar File', 'The name of the server jarfile to run the server with.', 'SERVER_JARFILE', 'server.jar', 1, 1, 1, '/^([\\w\\d._-]+)(\\.jar)$/', '2015-01-12 12:12:12', '2015-01-12 12:12:12'), (2, 1, 'Version', 'The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.', 'VANILLA_VERSION', 'latest', 1, 1, 1, '/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/', '2016-01-04 03:48:53', '2016-01-04 03:48:53'),    (3, 2, 'Game ID', '', 'SRCDS_APPID', '237410', 1, 0, 1, '/^(237410)$/', '2016-02-12 22:59:31', '2016-02-12 22:59:31'),
-    (4, 2, 'Game Name', '', 'SRCDS_GAME', 'insurgency', 1, 0, 1, '/^(insurgency)$/', '2016-02-12 23:01:29', '2016-02-12 23:01:29'),
-    (5, 3, 'Game ID', '', 'SRCDS_APPID', '232250', 1, 0, 1, '/^(232250)$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
-    (6, 3, 'Game Name', '', 'SRCDS_GAME', 'tf', 1, 0, 1, '/^(tf)$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
-    (7, 4, 'Game ID', '', 'SRCDS_APPID', '', 1, 0, 1, '/^(\\d){1,6}$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
-    (8, 4, 'Game Name', '', 'SRCDS_GAME', '', 1, 0, 1, '/^(.*)$/', '2016-02-12 23:07:17', '2016-02-12 23:07:17'),
-    (9, 3, 'Default Map', '', 'SRCDS_MAP', 'cp_dustbowl', 1, 1, 1, '/^(\\w{1,20})$/', '2016-02-13 21:21:33', '2016-02-13 21:21:33'),
-    (10, 2, 'Default Map', '', 'SRCDS_MAP', 'sinjar', 1, 1, 1, '/^(\\w{1,20})$/', '2016-02-13 21:21:33', '2016-02-13 21:21:33');
+	(1,1,'Server Jar File','The name of the server jarfile to run the server with.','SERVER_JARFILE','server.jar',1,1,1,'/^([\\w\\d._-]+)(\\.jar)$/','2015-01-12 12:12:12','2015-01-12 12:12:12'),
+	(2,1,'Version','The version of Minecraft Vanilla to install. Use \"latest\" to install the latest version.','VANILLA_VERSION','latest',1,1,1,'/^(latest|[a-zA-Z0-9_\\.-]{5,6})$/','2016-01-04 03:48:53','2016-01-04 03:48:53'),
+	(3,2,'Game ID','something','SRCDS_APPID','17705',1,0,1,'/^(17705)$/','2016-02-12 22:59:31','2016-02-21 00:03:09'),
+	(4,2,'Game Name','','SRCDS_GAME','insurgency',1,0,1,'/^(insurgency)$/','2016-02-12 23:01:29','2016-02-12 23:01:29'),
+	(5,3,'Game ID','sometimes we don\'t descript','SRCDS_APPID','232250',1,0,1,'/^(232250)$/','2016-02-12 23:07:17','2016-02-15 15:17:52'),
+	(6,3,'Game Name','','SRCDS_GAME','tf',1,0,1,'/^(tf)$/','2016-02-12 23:07:17','2016-02-12 23:07:17'),
+	(7,4,'Game ID','','SRCDS_APPID','',1,0,1,'/^(\\d){1,6}$/','2016-02-12 23:07:17','2016-02-12 23:07:17'),
+	(8,4,'Game Name','','SRCDS_GAME','',1,0,1,'/^(.*)$/','2016-02-12 23:07:17','2016-02-12 23:07:17'),
+	(9,3,'Default Map','The default map to use for this server.','SRCDS_MAP','cp_dustbowl',1,1,1,'/^(\\w{1,20})$/','2016-02-13 21:21:33','2016-02-15 15:13:58'),
+	(10,2,'Default Map','','SRCDS_MAP','sinjar',1,1,1,'/^(\\w{1,20})$/','2016-02-13 21:21:33','2016-02-13 21:21:33');
 ```
 
 ## Create an Account
