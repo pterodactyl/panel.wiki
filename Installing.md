@@ -9,6 +9,7 @@ This panel is still under development and *should not* be used on a live environ
   * PDO PHP Extension
   * Mbstring PHP Extension
   * Tokenizer PHP Extension
+  * BCMath PHP Extension (`php7.0-bcmath`)
 * MySQL `5.6+` (MariaDB of equivalent version is fine)
 * `nginx` or `apache`
 * `curl`
