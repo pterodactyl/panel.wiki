@@ -10,6 +10,7 @@ This panel is still under development and *should not* be used on a live environ
   * Mbstring PHP Extension
   * Tokenizer PHP Extension
   * BCMath PHP Extension (`php7.0-bcmath`)
+  * Dom PHP Extension (`php7.0-dom` [or `php7.0-xml`])
 * MySQL `5.6+` (MariaDB of equivalent version is fine)
 * `nginx` or `apache`
 * `curl`
