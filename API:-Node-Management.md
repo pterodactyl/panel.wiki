@@ -1,30 +1,44 @@
 # Node Management
 
+* [List Nodes](#get-nodespage)
+* [List Specific Node](#get-nodesidfields)
+* [List All Allocations](#get-nodesallocations)
+* [Create Node](#post-nodes)
+
 ## GET /nodes[?page=<id>]
 
 ## GET /nodes/:id[?fields=<list>]
 
-## GET /nodes/:id/allocations
+## GET /nodes/allocations
 Returns a listing of all allocations for a node including their availability or assignment.
 
 ### Responses
 **`HTTP/200`** — successful.
 ```json
 {
-  "allocations": [
+  "data": [
     {
-      "ip": "172.28.128.1",
+      "id": 13,
+      "node": 1,
+      "ip": "172.28.128.3",
+      "ip_alias": "172.28.128.3",
       "port": 25565,
-      "assigned_to": 1
+      "assigned_to": 2
     },
     {
-      "ip": "172.28.128.1",
+      "id": 14,
+      "node": 1,
+      "ip": "172.28.128.3",
+      "ip_alias": "172.28.128.3",
       "port": 25566,
-      "assigned_to": null
+      "assigned_to": 2
     },
     {
-      "ip": "172.28.128.2",
-      "port": 25565,
+      "id": 15,
+      "node": 1,
+      "ip": "172.28.128.3",
+      "ip_alias": "gre.ptdl.io",
+      "port": 25567,
       "assigned_to": null
     }
   ]
