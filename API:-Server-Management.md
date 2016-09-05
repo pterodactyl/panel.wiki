@@ -138,6 +138,39 @@ Returns information about a given server.
 }
 ```
 
+## PATCH /servers/:id/config
+Updates basic configuration information about the server and can reset the master token.
+
+### Request Body
+```json
+{
+    "owner": "new_owner@email.net",
+    "name": "Updated Server Name",
+    "reset_token": true
+}
+```
+
+### Responses
+**`HTTP 200`** — successful update, returns a JSON block of the server info with updated fields.
+
+**`HTTP/400`** — returned when the comma delimitated list of fields contains a field (or more) that do not exist.
+```json
+{
+  "message": "There was an issue with the fields passed in the request.",
+  "status_code": 400
+}
+```
+
+**`HTTP/404`** — returned when no server by the requested ID exists on the system.
+```json
+{
+  "message": "No server by that ID was found.",
+  "status_code": 404
+}
+```
+
+## PATCH /servers/:id/build
+
 ## POST /servers/:id/suspend
 Suspends a server instance.
 
