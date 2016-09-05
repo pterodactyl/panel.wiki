@@ -139,7 +139,7 @@ Returns information about a given server.
 ```
 
 ## PATCH /servers/:id/config
-Updates basic configuration information about the server and can reset the master token.
+Updates basic configuration information about the server and can reset the master token. Not all fields are required to be sent.
 
 ### Request Body
 ```json
@@ -149,27 +149,50 @@ Updates basic configuration information about the server and can reset the maste
     "reset_token": true
 }
 ```
+*Note: changing the server owner automatically regenerates the core token for the server, even if `reset_token` isn't passed or is set to `false`.*
 
 ### Responses
 **`HTTP 200`** — successful update, returns a JSON block of the server info with updated fields.
 
-**`HTTP/400`** — returned when the comma delimitated list of fields contains a field (or more) that do not exist.
-```json
-{
-  "message": "There was an issue with the fields passed in the request.",
-  "status_code": 400
-}
-```
+**`HTTP/400`** — returned when there is a field validation error or a daemon connection issue.
 
 **`HTTP/404`** — returned when no server by the requested ID exists on the system.
+
+## PATCH /servers/:id/build
+Updates build configuration for server. Not all fields are required.
+
+### Request Parameters
+`default` — the default connection to use for the server in `ip:port` form. This must be an IP and port that is allocated to the server already.
+
+`add_additional` — an array of additional *unassigned* allocations to assign to the server in `ip:port` format.
+
+`remove_additional` — an array of *assigned* allocations to remove from the server in `ip:port` format.
+
+### Request Body
 ```json
 {
-  "message": "No server by that ID was found.",
-  "status_code": 404
+    "default": "192.168.0.1:25565",
+    "add_additional": [
+        "192.168.0.1:25566",
+        "192.168.0.1:25567",
+        "192.168.0.1:25568"
+    ],
+    "remove_additional": [],
+    "memory": 1024,
+    "swap": 0,
+    "io": 500,
+    "cpu": 0,
+    "disk": 1024
 }
 ```
 
-## PATCH /servers/:id/build
+### Responses
+**`HTTP 200`** — successful update, returns a JSON block of the server info with updated fields.
+
+**`HTTP/400`** — returned when there is a field validation error or a daemon connection issue.
+
+**`HTTP/404`** — returned when no server by the requested ID exists on the system.
+
 
 ## POST /servers/:id/suspend
 Suspends a server instance.
