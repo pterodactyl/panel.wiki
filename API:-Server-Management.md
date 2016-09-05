@@ -1,5 +1,14 @@
 # Server Management
 
+* [List Servers](#get-serverspage)
+* [Create Server](#post-servers)
+* [List Specific Server](#get-serversidfields)
+* [Update Server Config](#patch-serversidconfig)
+* [Update Server Build](#patch-serversidbuild)
+* [Suspend Server](#post-serversidsuspend)
+* [Unsuspend Server](#post-serversidunsuspend)
+* [Delete Server](#delete-serversid)
+
 ## GET /servers[?page=<id>]
 This route returns all servers currently existing on the system as a paginated result.
 
