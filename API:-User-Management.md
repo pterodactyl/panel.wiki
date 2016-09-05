@@ -1,5 +1,10 @@
 # User Management
-This route requires [[authentication|API: Authentication]] with the API in order to access it.
+
+* [List Users](#get-userspage)
+* [Create User](#post-users)
+* [List Specific User](#get-usersidfields)
+* [Update Specific User](#patch-usersid)
+* [Delete User](#delete-usersid)
 
 ## GET /users[?page=<id>]
 This route returns all  users currently existing on the system as a paginated result.
