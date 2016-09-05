@@ -7,7 +7,109 @@
 
 ## GET /nodes[?page=<id>]
 
+### Response Data
+```
+{
+  "data": [
+    {
+      "id": 1,
+      "public": 1,
+      "name": "Local Node",
+      "location": 1,
+      "fqdn": "172.28.128.3",
+      "scheme": "http",
+      "memory": 1024,
+      "memory_overallocate": 400,
+      "disk": 1024000,
+      "disk_overallocate": 10,
+      "daemonListen": 8080,
+      "daemonSFTP": 2022,
+      "daemonBase": "/srv/daemon-data",
+      "created_at": "2016-01-12 03:39:04",
+      "updated_at": "2016-08-16 18:38:18"
+    },
+    {
+      "id": 4,
+      "public": 1,
+      "name": "Wuzzle",
+      "location": 1,
+      "fqdn": "wuzzle.com",
+      "scheme": "https",
+      "memory": 10240,
+      "memory_overallocate": 25,
+      "disk": 204800,
+      "disk_overallocate": null,
+      "daemonListen": 8080,
+      "daemonSFTP": 2022,
+      "daemonBase": "/srv/daemon-data",
+      "created_at": "2016-01-16 04:48:34",
+      "updated_at": "2016-01-16 04:48:34"
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "total": 2,
+      "count": 2,
+      "per_page": 50,
+      "current_page": 1,
+      "total_pages": 1,
+      "links": []
+    }
+  }
+}
+```
+
 ## GET /nodes/:id[?fields=<list>]
+
+### Response Data
+```json
+{
+  "node": {
+    "id": 1,
+    "public": 1,
+    "name": "Local Node",
+    "location": 1,
+    "fqdn": "172.28.128.3",
+    "scheme": "http",
+    "memory": 1024,
+    "memory_overallocate": 400,
+    "disk": 1024000,
+    "disk_overallocate": 10,
+    "daemonListen": 8080,
+    "daemonSFTP": 2022,
+    "daemonBase": "/srv/daemon-data",
+    "created_at": "2016-01-12 03:39:04",
+    "updated_at": "2016-08-16 18:38:18"
+  },
+  "allocations": {
+    "assigned": [
+      {
+        "id": 13,
+        "node": 1,
+        "ip": "172.28.128.3",
+        "ip_alias": "172.28.128.3",
+        "port": 25565,
+        "assigned_to": 2,
+        "created_at": "2016-01-12 03:40:37",
+        "updated_at": "2016-01-12 03:53:22"
+      },
+      ...
+    "unassigned": [
+      {
+        "id": 18,
+        "node": 1,
+        "ip": "172.28.128.3",
+        "ip_alias": "172.28.128.3",
+        "port": 25570,
+        "assigned_to": null,
+        "created_at": "2016-02-14 19:41:10",
+        "updated_at": "2016-02-14 19:41:10"
+      },
+      ...
+    ]
+  }
+}
+```
 
 ## GET /nodes/allocations
 Returns a listing of all allocations for a node including their availability or assignment.
