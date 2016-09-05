@@ -8,18 +8,17 @@ You will need to send the `Authorization` header with a `Bearer` included in ord
 
 `.` — this period is simply a delimitation in the `Bearer` and is required.
 
-`<hmac-sha256 [method.url.body]>` — this is a `HMAC-SHA-256` hash of the request method, full request URL (including parameters, _not url encoded_), and the raw request body connected together with no spaces between them.
+`<hmac-sha256 [url][body]>` — this is a `HMAC-SHA-256` hash of the full request URL (including parameters, _not url encoded_), and the raw request body connected together with no spaces between them.
 
 ### Example HMAC (PHP)
 ```php
 $apiPublic = '5rETe3i9PPQUWlT7';
 $apiSecret = 'FlahSJvWRo33B3LI.GF1yrd9Vqgreayd';
 
-$method = 'GET';
 $url = 'https://pterodactyl.local/api/users';
 $body = '';
 
-$hmac = hash_hmac('sha256', $method . $url . $body, $apiSecret, true);
+$hmac = hash_hmac('sha256', $url . $body, $apiSecret, true);
 
 return $apiPublic . '.' . base64_encode($hmac);
 ```
