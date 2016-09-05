@@ -1,7 +1,7 @@
 # Authentication
 Authentication with the API requires that an API Key and API Secret Key be generated in the panel, and proper permissions be assigned. Once you have done that, making requests to the API is simple.
 
-You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [method.url.body]>`.
+You will need to send the `Authorization` header with a `Bearer` included in order for requests to be accepted. The API key itself is sent in the following form: `<api key>.<hmac-sha256 [url][body]>`.
 
 ### Parts
 `<api key>` — this is your public API key that is used to identify the request.
