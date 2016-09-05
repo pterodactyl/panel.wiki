@@ -17,7 +17,7 @@ This route returns all servers currently existing on the system as a paginated r
       "uuidShort": "94545fd1",
       "node": 1,
       "name": "Test Server",
-      "active": 1,
+      "suspended": 0,
       "owner": 1,
       "memory": 512,
       "swap": 0,
@@ -25,8 +25,7 @@ This route returns all servers currently existing on the system as a paginated r
       "io": 500,
       "cpu": 0,
       "oom_disabled": 0,
-      "ip": "172.28.128.3",
-      "port": 25565,
+      "allocation": 1,
       "service": 1,
       "option": 1,
       "startup": "-Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
@@ -73,6 +72,7 @@ Creates a new server on the system as well as the associated remote node.
   "env_VANILLA_VERSION": "latest"
 }
 ```
+You can also remove the `ip` and `port` fields and replace them with `allocation` which should point to the ID of an allocation to assign to the server.
 
 ### Responses
 _Pterodactyl Panel is configured to attempt to connect for up to 5 seconds, and await a timeout for up to 10 seconds. If the daemon is not running, or is running slowly, this query could take up to 10 or more seconds to complete. You should not assume a timeout if it does not finish immediately._
@@ -141,7 +141,22 @@ Returns information about a given server.
 ## POST /servers/:id/suspend
 Suspends a server instance.
 
+### Responses
+**`HTTP 204`** — returned on successful suspension.
+
+**`HTTP/422`** — returned when there is a validation error or panel cannot connect to the daemon.
+
+**`HTTP/503`** — returned when there is some other service error.
+
 ## POST /servers/:id/unsuspend
 Unsuspends a server instance.
 
+### Responses
+**`HTTP 204`** — returned on successful suspension.
+
+**`HTTP/422`** — returned when there is a validation error or panel cannot connect to the daemon.
+
+**`HTTP/503`** — returned when there is some other service error.
+
 ## DELETE /servers/:id/[:force]
+Deletes a server from the system. This will attempt to nicely delete the server from the panel and daemon. If it fails you can pass `[:force]` to the URL to attempt to forcibly remove the server from the panel, regardless of if the daemon is working.
