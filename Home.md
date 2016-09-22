@@ -1,3 +1,4 @@
-![Pterodactyl Logo](http://static.s3.pterodactyl.io/skree/screechingfast_blue_normal.png)
+# Official Pterodactyl Documentation has MOVED!
+## Please see [our new documentation](http://pterodactyl.readme.io).
 
-Welcome to the official Pterodactyl Panel wiki page. On this wiki you will find detailed guides for installing, managing, and implementing the panel in a variety of situations.
+![Pterodactyl Logo](http://static.s3.pterodactyl.io/skree/screechingfast_blue_normal.png)
