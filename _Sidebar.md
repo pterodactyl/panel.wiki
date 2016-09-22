@@ -1,19 +1,6 @@
 ### Core Documentation
-[[About]]
+[Installing](https://pterodactyl.readme.io/docs/installing)
 
-[[Installing]]
+[Upgrading](https://pterodactyl.readme.io/docs/updating-files)
 
-[[Upgrading]]
-
-### API Documentation
-[[Authentication|API: Authentication]]
-
-[[User Management|API: User Management]]
-
-[[Server Management|API: Server Management]]
-
-[[Node Management|API: Node Management]]
-
-[[Location Management|API: Location Management]]
-
-[[Service Management|API: Service Management]]
+[API Documentation](https://pterodactyl.readme.io/reference)
