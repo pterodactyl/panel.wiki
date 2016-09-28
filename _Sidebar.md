@@ -1,6 +1,6 @@
 ### Core Documentation
-[Installing](https://pterodactyl.readme.io/docs/installing)
+[Installing](https://docs.pterodactyl.io/docs/installing)
 
-[Upgrading](https://pterodactyl.readme.io/docs/updating-files)
+[Upgrading](https://docs.pterodactyl.io/docs/updating-files)
 
-[API Documentation](https://pterodactyl.readme.io/reference)
+[API Documentation](https://docs.pterodactyl.io/reference)
